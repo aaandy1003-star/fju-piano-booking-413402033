@@ -1,8 +1,7 @@
-// 期末接後端：USE_MOCK = false，所有資料改由 php/ 底下的 API 存取資料庫
+// 期末接後端時，只要把 USE_MOCK 改成 false 即可
 const CONFIG = {
-  USE_MOCK: false,
+  USE_MOCK: true,
   API_BASE: 'php/',          // 例如 php/login.php、php/get_week.php
   STORAGE_PREFIX: 'rr_',
-  MOCK_DELAY: 250            // 只有 USE_MOCK = true 時才會用到
+  MOCK_DELAY: 250            // 模擬網路延遲(ms)，讓骨架屏動畫看得到
 };
-
