@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新增帳號｜輔仁大學 琴房借用系統</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* 標題與卡片放在同一個置中容器，左緣自然對齊 */
+    .account-wrap { max-width: 760px; margin: 0 auto; }
+    .account-card { padding: 28px 32px; }
+
+    /* 統一輸入框與下拉選單的高度、邊框與圓角 */
+    .account-card input[type=text],
+    .account-card input[type=password],
+    .account-card select {
+      display: block; width: 100%; box-sizing: border-box;
+      height: 46px; padding: 0 14px;
+      border: 1px solid #d5deea; border-radius: 8px;
+      background: #fff; font: inherit; color: inherit;
+    }
+    .account-card input:focus,
+    .account-card select:focus { outline: 3px solid rgba(31, 111, 197, .25); border-color: #1f6fc5; }
+
+    .account-card .field { margin-bottom: 18px; }
+    .account-card .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .account-card .check-group { gap: 10px 22px; }
+    .account-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; padding-top: 20px; border-top: 1px solid #e3e9f2; }
+
+    @media (max-width: 640px) {
+      .account-card { padding: 20px; }
+      .account-card .form-row { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body data-page="accounts">
+  <div id="site-header"></div>
+
+  <main class="container page">
+    <div class="account-wrap">
+      <section class="page-head">
+        <h1>新增帳號</h1>
+        <p>建立教師或管理者帳號，並設定可使用的功能權限。帶 * 為必填。</p>
+      </section>
+
+      <div class="card account-card">
+        <form id="newAccountForm" autocomplete="off">
+          <div class="form-row">
+            <div class="field"><label>帳號 *</label><input type="text" name="username" placeholder="3–20 碼英數字或底線" required></div>
+            <div class="field"><label>姓名 *</label><input type="text" name="name" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>密碼 *（至少 6 個字元）</label><input type="password" name="password" autocomplete="new-password" required></div>
+            <div class="field"><label>再次輸入密碼 *</label><input type="password" name="confirmPassword" autocomplete="new-password" required></div>
+          </div>
+          <div class="field">
+            <label>角色</label>
+            <select name="role">
+              <option value="teacher" selected>教師</option>
+              <option value="admin">管理者</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>功能權限</label>
+            <div class="check-group">
+              <label class="check"><input type="checkbox" name="permissions" value="booking" checked> 預約管理</label>
+              <label class="check"><input type="checkbox" name="permissions" value="slots"> 時段管理</label>
+              <label class="check"><input type="checkbox" name="permissions" value="accounts"> 帳號管理</label>
+              <label class="check"><input type="checkbox" name="permissions" value="announcements"> 公告管理</label>
+            </div>
+          </div>
+          <label class="check" style="margin-bottom:8px"><input type="checkbox" name="active" checked> 啟用此帳號</label>
+
+          <div class="account-actions">
+            <button class="btn btn-primary" type="submit" id="saveBtn">建立帳號</button>
+            <a class="btn btn-ghost" href="accounts.html">取消，回帳號管理</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="data/mock.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/account-new.js"></script>
+</body>
+</html>
+
+

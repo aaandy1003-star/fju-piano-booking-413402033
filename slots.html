@@ -8,6 +8,15 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .slot-count { margin-left: auto; color: var(--muted); font-size: .92rem; }
+    .chip.weekend { background: #fff1e4; color: var(--orange); }
+    .dur { color: var(--muted); font-size: .9rem; }
+    .quick-days { display: flex; gap: 8px; margin-bottom: 8px; }
+    .table-slots th:nth-child(1), .table-slots td:nth-child(1) { width: 180px; }
+    .table-slots th:nth-child(2), .table-slots td:nth-child(2) { width: 130px; }
+    .table-slots th:last-child, .table-slots td:last-child { width: 210px; }
+  </style>
 </head>
 <body data-page="slots">
   <div id="site-header"></div>
@@ -15,11 +24,12 @@
   <main class="container page">
     <section class="page-head">
       <h1>時段管理</h1>
-      <p>設定每週可供預約的時段，以及每個時段開放的星期。</p>
+      <p>設定每週可供預約的時段，以及每個時段開放的星期。調整後，首頁一覽表會立即套用。</p>
     </section>
 
     <div class="toolbar card">
       <button class="btn btn-primary" id="newBtn">＋ 新增時段</button>
+      <span class="slot-count" id="slotCount"></span>
     </div>
 
     <div class="card table-card">
@@ -39,3 +49,4 @@
   <script src="js/slots.js"></script>
 </body>
 </html>
+

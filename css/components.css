@@ -125,3 +125,11 @@ input[type=text][name="date"], #jumpDate { cursor: pointer; }
 .flatpickr-day.today:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
 .flatpickr-months .flatpickr-month, .flatpickr-weekdays, span.flatpickr-weekday { color: var(--blue-dark); fill: var(--blue-dark); }
 .flatpickr-day.flatpickr-disabled, .flatpickr-day.flatpickr-disabled:hover { color: #c5cbd3; }
+/* ===== 一覽表：固定欄寬（評語：欄寬可以固定長度） ===== */
+.sched { table-layout: fixed; width: 100%; min-width: 860px; }
+.sched th.time { width: 120px; min-width: 120px; max-width: 120px; }
+.sched thead th, .sched td { overflow: hidden; }
+
+/* 內容長短不一時不撐開欄位，過長以 … 截斷 */
+.sched .cell { min-height: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sched .cell small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

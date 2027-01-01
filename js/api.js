@@ -1,7 +1,7 @@
 /**
  * 所有頁面都只透過 Api 取得資料。
- * 期中：USE_MOCK = true → 使用 localStorage 模擬後端。
- * 期末：USE_MOCK = false → 每個函式會 POST 到 php/<action>.php，
+ * USE_MOCK = true  → 使用 localStorage 模擬後端（期中版）。
+ * USE_MOCK = false → 每個函式會 POST 到 php/<action>.php，
  *       PHP 回傳格式固定為 { ok: true, data: ... } 或 { ok: false, message: '...' }
  */
 const Api = (() => {
@@ -15,6 +15,11 @@ const Api = (() => {
   const timeOk = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
 
   function seed() {
+    // 真實後端模式：不寫入假資料，並清掉期中遺留在瀏覽器的假資料
+    if (!CONFIG.USE_MOCK) {
+      Object.keys(localStorage).filter(k => k.startsWith(CONFIG.STORAGE_PREFIX)).forEach(k => localStorage.removeItem(k));
+      return;
+    }
     if (localStorage.getItem(K('ver')) === VER) return;
     Object.keys(localStorage).filter(k => k.startsWith(CONFIG.STORAGE_PREFIX)).forEach(k => localStorage.removeItem(k));
     sessionStorage.removeItem('rr_session');   // 舊登入資料權限可能不完整，重新登入即可
@@ -53,13 +58,23 @@ const Api = (() => {
       await delay(CONFIG.MOCK_DELAY);
       return mock(payload || {});
     }
-    const res = await fetch(CONFIG.API_BASE + action + '.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify(payload || {})
-    });
-    const json = await res.json();
+    let res;
+    try {
+      res = await fetch(CONFIG.API_BASE + action + '.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(payload || {})
+      });
+    } catch (e) {
+      throw new Error('無法連線到伺服器，請確認 Apache 已啟動，且網址是 http://localhost/...');
+    }
+    let json;
+    try {
+      json = await res.json();
+    } catch (e) {
+      throw new Error('伺服器回應格式錯誤，請檢查 PHP 是否有錯誤訊息（' + action + '.php）');
+    }
     if (!json.ok) throw new Error(json.message || '發生錯誤');
     return json.data;
   }
@@ -70,12 +85,15 @@ const Api = (() => {
   return {
     reset() { Object.keys(localStorage).filter(k => k.startsWith(CONFIG.STORAGE_PREFIX)).forEach(k => localStorage.removeItem(k)); location.reload(); },
 
-    /* ---------- 登入 ---------- */
+    /* ---------- 登入、登出 ---------- */
     login: (username, password) => call('login', { username, password }, ({ username, password }) => {
       const a = read('accounts').find(x => x.username === username.trim());
       if (!a || a.password !== password || !a.active) throw new Error('登入失敗');
       return safe(a);
     }),
+
+    // 真實模式會清除伺服器端的登入狀態（session）
+    logout: () => call('logout', {}, () => true),
 
     /* ---------- 琴房、時段、今日狀態（公開） ---------- */
     getRooms: () => call('get_rooms', {}, () => read('rooms')),
@@ -307,3 +325,4 @@ const Api = (() => {
     })
   };
 })();
+

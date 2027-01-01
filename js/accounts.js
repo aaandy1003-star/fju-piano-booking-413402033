@@ -6,7 +6,8 @@
   const PERMS = [
     { key: 'booking', text: '預約管理' },
     { key: 'slots', text: '時段管理' },
-    { key: 'accounts', text: '帳號管理' }
+    { key: 'accounts', text: '帳號管理' },
+    { key: 'announcements', text: '公告管理' }
   ];
   const permText = k => (PERMS.find(p => p.key === k) || {}).text || k;
   let all = [];
@@ -114,7 +115,7 @@
     }
   });
 
-  $('newBtn').onclick = () => openForm(null);
+    $('newBtn').onclick = () => { location.href = 'account-new.html'; };
   $('searchBox').oninput = render;
   load();
 })();

@@ -8,38 +8,68 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* 標題與卡片放在同一個置中容器，左緣自然對齊 */
+    .profile-wrap { max-width: 760px; margin: 0 auto; }
+    .profile-card { padding: 28px 32px; }
+
+    /* 統一所有輸入框（含 tel、email）的高度、邊框與圓角 */
+    .profile-card input {
+      display: block; width: 100%; box-sizing: border-box;
+      height: 46px; padding: 0 14px;
+      border: 1px solid #d5deea; border-radius: 8px;
+      background: #fff; font: inherit; color: inherit;
+    }
+    .profile-card input:focus { outline: 3px solid rgba(31, 111, 197, .25); border-color: #1f6fc5; }
+    .profile-card input[readonly] { background: #eef1f6; color: #555; cursor: not-allowed; }
+
+    .profile-card .field { margin-bottom: 18px; }
+    .profile-card .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .profile-card .form-row .field { margin-bottom: 18px; }
+    .profile-card h3 { margin: 12px 0 4px; padding-top: 20px; border-top: 1px solid #e3e9f2; }
+    .profile-actions { margin-top: 8px; }
+
+    @media (max-width: 640px) {
+      .profile-card { padding: 20px; }
+      .profile-card .form-row { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
 </head>
 <body data-page="profile">
   <div id="site-header"></div>
 
   <main class="container page">
-    <section class="page-head">
-      <h1>個人資料</h1>
-      <p>修改您自己的姓名、聯絡方式與密碼。帳號與角色權限由管理者統一設定。</p>
-    </section>
+    <div class="profile-wrap">
+      <section class="page-head">
+        <h1>個人資料</h1>
+        <p>修改您自己的姓名、聯絡方式與密碼。帳號與角色權限由管理者統一設定。</p>
+      </section>
 
-    <div class="card" style="padding:24px;max-width:720px">
-      <form id="profileForm" autocomplete="off">
-        <div class="form-row">
-          <div class="field"><label>帳號</label><input type="text" id="pUsername" readonly></div>
-          <div class="field"><label>角色</label><input type="text" id="pRole" readonly></div>
-        </div>
-        <div class="form-row">
-          <div class="field"><label>姓名</label><input type="text" name="name" id="pName" required></div>
-          <div class="field"><label>聯絡電話（選填）</label><input type="tel" name="phone" id="pPhone"></div>
-        </div>
-        <div class="field"><label>電子信箱（選填）</label><input type="email" name="email" id="pEmail"></div>
+      <div class="card profile-card">
+        <form id="profileForm" autocomplete="off">
+          <div class="form-row">
+            <div class="field"><label>帳號</label><input type="text" id="pUsername" readonly></div>
+            <div class="field"><label>角色</label><input type="text" id="pRole" readonly></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>姓名</label><input type="text" name="name" id="pName" required></div>
+            <div class="field"><label>聯絡電話（選填）</label><input type="tel" name="phone" id="pPhone"></div>
+          </div>
+          <div class="field"><label>電子信箱（選填）</label><input type="email" name="email" id="pEmail"></div>
 
-        <h3 style="margin:22px 0 6px">變更密碼</h3>
-        <p style="color:#777;margin:0 0 10px">不想變更密碼，以下三格請留空。</p>
-        <div class="field"><label>舊密碼</label><input type="password" name="oldPassword" autocomplete="current-password"></div>
-        <div class="form-row">
-          <div class="field"><label>新密碼（至少 6 個字元）</label><input type="password" name="newPassword" autocomplete="new-password"></div>
-          <div class="field"><label>再次輸入新密碼</label><input type="password" name="confirmPassword" autocomplete="new-password"></div>
-        </div>
+          <h3>變更密碼</h3>
+          <p style="color:#777;margin:0 0 14px">不想變更密碼，以下三格請留空。</p>
+          <div class="field"><label>舊密碼</label><input type="password" name="oldPassword" autocomplete="current-password"></div>
+          <div class="form-row">
+            <div class="field"><label>新密碼（至少 6 個字元）</label><input type="password" name="newPassword" autocomplete="new-password"></div>
+            <div class="field"><label>再次輸入新密碼</label><input type="password" name="confirmPassword" autocomplete="new-password"></div>
+          </div>
 
-        <button class="btn btn-primary" type="submit" id="saveBtn">儲存變更</button>
-      </form>
+          <div class="profile-actions">
+            <button class="btn btn-primary" type="submit" id="saveBtn">儲存變更</button>
+          </div>
+        </form>
+      </div>
     </div>
   </main>
 
@@ -55,3 +85,4 @@
   <script src="js/profile.js"></script>
 </body>
 </html>
+

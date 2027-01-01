@@ -40,7 +40,7 @@
     </div>
 
     <div class="container quick">
-      <a href="#rooms"><span>🎹</span>預約琴房</a>
+      <a href="#schedule"><span>🎹</span>預約琴房</a>
       <a href="rules.html"><span>📋</span>使用規範</a>
       <a href="login.html?next=booking.html" id="quickMine"><span>✏️</span>我的預約</a>
     </div>
@@ -58,6 +58,36 @@
     </div>
 
     <p class="welcome reveal">歡迎使用本系統。學生可直接查詢各琴房借用情形；教師與管理者請先登入後再進行預約。</p>
+
+    <!-- ===== 琴房使用一覽表（上移：可直接在這裡預約） ===== -->
+    <section id="schedule" class="reveal">
+      <h2 class="sec-title">琴房使用一覽表</h2>
+      <div class="toolbar card">
+        <div class="field-inline">
+          <label for="roomSelect">琴房</label>
+          <select id="roomSelect"></select>
+        </div>
+        <div class="week-nav">
+          <button class="btn btn-ghost btn-sm" id="prevWeek">‹ 上一週</button>
+          <button class="btn btn-ghost btn-sm" id="todayBtn">本週</button>
+          <button class="btn btn-ghost btn-sm" id="nextWeek">下一週 ›</button>
+          <input type="text" id="jumpDate" placeholder="跳到指定日期" autocomplete="off" aria-label="跳到指定日期所在週">
+        </div>
+        <div class="week-label" id="weekLabel"></div>
+      </div>
+
+      <div class="room-info" id="roomInfo"></div>
+
+      <div class="legend">
+        <span><i class="dot free"></i>可預約</span>
+        <span><i class="dot booked"></i>已被借用</span>
+        <span><i class="dot mine"></i>我的預約</span>
+        <span><i class="dot past"></i>已過期</span>
+        <span><i class="dot closed"></i>不開放</span>
+      </div>
+
+      <div class="card grid-wrap"><div id="scheduleGrid"></div></div>
+    </section>
 
     <!-- ===== 狀態表 + 公告 ===== -->
     <div class="home-grid">
@@ -91,36 +121,6 @@
       <div class="filters" id="filters"></div>
       <div class="room-grid" id="roomGrid"></div>
     </section>
-
-    <!-- ===== 琴房使用一覽表 ===== -->
-    <section id="schedule" class="reveal">
-      <h2 class="sec-title">琴房使用一覽表</h2>
-      <div class="toolbar card">
-        <div class="field-inline">
-          <label for="roomSelect">琴房</label>
-          <select id="roomSelect"></select>
-        </div>
-        <div class="week-nav">
-          <button class="btn btn-ghost btn-sm" id="prevWeek">‹ 上一週</button>
-          <button class="btn btn-ghost btn-sm" id="todayBtn">本週</button>
-          <button class="btn btn-ghost btn-sm" id="nextWeek">下一週 ›</button>
-          <input type="text" id="jumpDate" placeholder="跳到指定日期" autocomplete="off" aria-label="跳到指定日期所在週">
-        </div>
-        <div class="week-label" id="weekLabel"></div>
-      </div>
-
-      <div class="room-info" id="roomInfo"></div>
-
-      <div class="legend">
-        <span><i class="dot free"></i>可預約</span>
-        <span><i class="dot booked"></i>已被借用</span>
-        <span><i class="dot mine"></i>我的預約</span>
-        <span><i class="dot past"></i>已過期</span>
-        <span><i class="dot closed"></i>不開放</span>
-      </div>
-
-      <div class="card grid-wrap"><div id="scheduleGrid"></div></div>
-    </section>
   </main>
 
   <div id="site-footer"></div>
@@ -138,3 +138,4 @@
   <script src="js/home.js"></script>
 </body>
 </html>
+

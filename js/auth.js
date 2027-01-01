@@ -5,11 +5,13 @@ const Auth = {
     try { return JSON.parse(sessionStorage.getItem(this.KEY)); } catch { return null; }
   },
   async login(username, password) {
-    const user = await Api.login(username, password);
+    const user = await Api.login(username, password);   // 真實模式：伺服器同時建立 session
     sessionStorage.setItem(this.KEY, JSON.stringify(user));
     return user;
   },
-  logout() {
+  async logout() {
+    // 先通知伺服器清除 session；即使失敗（例如已逾時），前端仍照常登出
+    try { await Api.logout(); } catch (e) { /* 忽略 */ }
     sessionStorage.removeItem(this.KEY);
     UI.flash('您已成功登出', 'success');
     location.href = 'index.html';
@@ -34,4 +36,5 @@ const Auth = {
     return true;
   }
 };
+
 
